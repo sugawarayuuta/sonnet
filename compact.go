@@ -209,7 +209,7 @@ func (comp *compactor) eatSpacesOut() {
 
 func (comp *compactor) eatString() error {
 	const hex = "0123456789abcdef"
-	const shift = 1<<'<' | 1<<'>' | 1<<'&'
+	const shift uint64 = 1<<'<' | 1<<'>' | 1<<'&'
 	for len(comp.src[comp.read:]) >= 8 {
 		var unesc int
 		if comp.html {
