@@ -747,6 +747,14 @@ func TestMarshalErrorAndReuseEncodeState(t *testing.T) {
 	}
 }
 
+func TestHTMLEscapeShortString(t *testing.T) {
+	var b bytes.Buffer
+	HTMLEscape(&b, []byte(`"<>&"`))
+	if got, want := b.String(), `"\u003c\u003e\u0026"`; got != want {
+		t.Errorf("HTMLEscape = %s, want %s", got, want)
+	}
+}
+
 func TestHTMLEscape(t *testing.T) {
 	var b, want bytes.Buffer
 	m := `{"M":"<html>foo &` + "\xe2\x80\xa8 \xe2\x80\xa9" + `</html>"}`
